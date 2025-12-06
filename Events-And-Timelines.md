@@ -182,6 +182,47 @@ Each event shows:
 | ⚠️ warning | No sources linked |
 | Faded node | Low confidence event |
 
+## Family Timeline View
+
+The Family Timeline shows aggregated events for an entire family unit: the focal person, their spouses, and their children.
+
+### Accessing the Family Timeline
+
+1. Go to **Control Center > People tab**
+2. Find a person in the list
+3. Look for the **users badge** (shows total family events) next to the calendar badge
+4. Click the users badge to expand the family timeline
+
+The users badge only appears for people who have spouses or children with events.
+
+### Color-Coded Members
+
+Each family member is assigned a unique color:
+
+| Color | Member |
+|-------|--------|
+| Blue | Focal person (self) |
+| Pink | First spouse |
+| Green | First child |
+| Amber | Second child |
+| Purple | Third child or second spouse |
+| (continues) | Additional children cycle through colors |
+
+A legend at the top shows all family members with their colors and event counts.
+
+### Event Display
+
+Each event shows:
+
+- **Color-coded node** matching the family member
+- **Date** with precision indicator
+- **Event title** (click to open)
+- **Event type** label
+- **Person indicator** showing which family member and their relationship (self, spouse, child)
+- **Place and source info**
+
+Events are sorted chronologically across all family members, making it easy to see the family's story unfold over time.
+
 ## Global Timeline
 
 The Events tab includes a Timeline card showing all events across your vault.
