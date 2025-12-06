@@ -223,6 +223,44 @@ Each event shows:
 
 Events are sorted chronologically across all family members, making it easy to see the family's story unfold over time.
 
+## Place Timeline View
+
+The Place Timeline shows all events that occurred at a specific location, helping you track family presence in an area over time.
+
+### Accessing the Place Timeline
+
+1. Go to **Control Center > Maps tab**
+2. Find the **Place timeline** card
+3. Select a place from the dropdown
+
+The dropdown shows all places that have associated events, with event counts displayed for each location.
+
+### Timeline Features
+
+**Summary Section:**
+- Total event count at the location
+- Date range (earliest to latest event)
+- List of people with events at this place
+
+**Family Presence Analysis:**
+- Visual bar chart showing when each person was present
+- Date ranges for each person's documented presence
+- Bars scaled proportionally to the overall timeline span
+- Shows top 5 people by presence
+
+**Event List:**
+- Chronological list of all events at the location
+- Each event shows date, title, type, and associated person
+- Click events to navigate to the event note
+- Source count displayed when available
+
+### Use Cases
+
+- **Ancestral Homeland Research**: See everyone who lived in a village across generations
+- **Migration Patterns**: Identify when a family arrived/left an area
+- **Community History**: Understand family networks in a location
+- **Urban vs Rural**: Compare family presence across different place types
+
 ## Global Timeline
 
 The Events tab includes a Timeline card showing all events across your vault.
