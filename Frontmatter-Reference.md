@@ -1183,6 +1183,9 @@ For events without precise dates, use relative ordering to establish sequence:
 |----------|------|-------------|---------|
 | `before` | `string[]` | Events that happen after this one | `["[[Marriage of John and Jane]]"]` |
 | `after` | `string[]` | Events that happen before this one | `["[[Birth of John Smith]]"]` |
+| `sort_order` | `number` | Computed sort value for ordering | `10`, `20`, `30` |
+
+> **Tip:** Use the "Compute sort order" button in the Events tab to automatically calculate `sort_order` values from your `before`/`after` relationships using topological sort. Values are assigned in increments of 10 to allow manual insertion between computed values.
 
 ### Timeline and Worldbuilding
 
@@ -1191,6 +1194,11 @@ For events without precise dates, use relative ordering to establish sequence:
 | `timeline` | `string` | Parent timeline note | `"[[Smith Family Timeline]]"` |
 | `is_canonical` | `boolean` | Authoritative truth for worldbuilders | `true` |
 | `universe` | `string` | Fictional universe | `"westeros"` |
+| `groups` | `string[]` | Groups/factions involved in this event | `["Rohan", "Isengard"]` |
+
+The `groups` property enables filtering in timeline exports by nation, faction, or organization. Useful for:
+- Worldbuilding: organize events by nation, guild, or power structure
+- Genealogy: tag events by family branch or immigrant group
 
 ---
 
@@ -1242,6 +1250,10 @@ after:
   - "[[Battle of the Blackwater]]"
 before:
   - "[[Purple Wedding]]"
+groups:
+  - "House Stark"
+  - "House Frey"
+  - "House Bolton"
 description: The massacre at the wedding feast
 ---
 
