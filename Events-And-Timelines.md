@@ -290,6 +290,11 @@ The table shows:
 | Person | Linked person |
 | Place | Event location |
 
+**Context menu:** Right-click any event row to access:
+- **Open note** - Open the event note in the current tab
+- **Open in new tab** - Open the event note in a new tab
+- **Delete event** - Delete the event note (with confirmation)
+
 ### Data Quality Insights
 
 The Timeline card includes automated analysis:
@@ -299,6 +304,73 @@ The Timeline card includes automated analysis:
 | Timeline gaps | Periods of 5+ years with no documented events |
 | Unsourced events | Events without source citations |
 | Orphan events | Events not linked to any person |
+
+## Timeline Export
+
+Export your event timelines to visual Canvas or Excalidraw formats for presentations, printing, or further editing.
+
+### Accessing Timeline Export
+
+1. Go to **Control Center > Events tab**
+2. Find the **Export timeline** card
+3. Configure export options
+4. Click **Export to Canvas** or **Export to Excalidraw**
+
+### Export Options
+
+| Option | Description |
+|--------|-------------|
+| Canvas title | Name for the exported canvas file |
+| Layout style | Horizontal, Vertical, or Gantt |
+| Color by | Event type, Category, Confidence, or No color |
+| Filter by person | Export only events for a specific person |
+| Filter by type | Export only a specific event type |
+| Include edges | Add before/after relationship arrows |
+| Group by person | Organize events by person (rows in Gantt layout) |
+
+### Layout Styles
+
+**Horizontal (left to right):**
+- Events arranged in a single row from earliest to latest
+- Good for linear timelines with few events
+
+**Vertical (top to bottom):**
+- Events stacked vertically from earliest to latest
+- Good for compact displays
+
+**Gantt (by date and person):**
+- Events positioned horizontally by date
+- Each person gets their own row
+- Best for visualizing family timelines with multiple people
+- Undated events appear at the start of the timeline
+
+### Color Schemes
+
+| Scheme | Description |
+|--------|-------------|
+| Event type | Each event type has its own color (birth=green, death=gray, etc.) |
+| Category | Core=green, Extended=blue, Narrative=purple, Custom=orange |
+| Confidence | High=green, Medium=yellow, Low=orange, Unknown=red |
+| Monochrome | No colors (gray nodes) |
+
+### Excalidraw Export
+
+When the Excalidraw plugin is installed:
+
+1. Export creates a canvas first
+2. Canvas is converted to Excalidraw format
+3. Excalidraw file opens automatically
+
+Excalidraw exports preserve colors and allow hand-drawn style editing.
+
+### Export Preview
+
+Before exporting, the preview shows:
+
+- Total events to export
+- Events with dates vs undated
+- Events with before/after constraints
+- Unique people and places
 
 ## Source Event Extraction
 
