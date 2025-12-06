@@ -77,6 +77,7 @@ Additional notes about this event...
 | `date_system` | string | No | Fictional date system ID |
 | `timeline` | wikilink | No | Parent timeline note |
 | `sort_order` | number | No | Computed sort value for ordering |
+| `groups` | string[] | No | Groups/factions involved (for filtering) |
 
 ### Event Types
 
@@ -325,6 +326,7 @@ Export your event timelines to visual Canvas or Excalidraw formats for presentat
 | Color by | Event type, Category, Confidence, or No color |
 | Filter by person | Export only events for a specific person |
 | Filter by type | Export only a specific event type |
+| Filter by group | Export only events tagged with a specific group/faction |
 | Include edges | Add before/after relationship arrows |
 | Group by person | Organize events by person (rows in Gantt layout) |
 
@@ -494,6 +496,46 @@ before:
 ```
 
 This enables meaningful timelines even with incomplete research.
+
+### Computing Sort Order
+
+The "Compute sort order" button in the Events tab automatically calculates `sort_order` values for all events based on:
+
+1. **Dated events** - Sorted chronologically by date
+2. **Relative constraints** - `before`/`after` relationships create a directed graph
+3. **Topological sort** - Events ordered respecting all constraints
+
+**How it works:**
+- Click "Compute sort order" in the Events tab
+- The algorithm performs a topological sort on the event graph
+- Each event receives a `sort_order` value (multiples of 10 for flexibility)
+- Cycles are detected and reported (cyclic events can't be fully ordered)
+
+**Benefits:**
+- Enables correct sorting in Obsidian Bases without manual numbering
+- Respects relative ordering even when exact dates are unknown
+- Increments of 10 allow manual insertion of events between computed values
+
+### Groups and Factions
+
+Tag events with groups for filtering by nation, faction, or organization:
+
+```yaml
+type: event
+title: "Battle of Helm's Deep"
+event_type: lore_event
+date: "TA 3019"
+groups:
+  - "Rohan"
+  - "Isengard"
+  - "Fellowship"
+```
+
+**Use cases:**
+- Filter timeline exports by faction (e.g., "Show only Rohan events")
+- Track events affecting multiple organizations
+- Worldbuilding: organize events by nation, guild, or power structure
+- Genealogy: tag events by family branch or immigrant group
 
 ## Related Pages
 
