@@ -23,6 +23,8 @@ This document outlines planned features for Canvas Roots. For release history an
   - [Events Tab (Control Center)](#events-tab-control-center) ✅ v0.9.2
   - [Property Aliases](#property-aliases-) ✅ v0.9.3
   - [Value Aliases](#value-aliases) ✅ v0.9.4
+  - [Flatten Nested Properties](#flatten-nested-properties)
+  - [Note Creation from Images](#note-creation-from-images)
   - [Person Note Templates](#person-note-templates)
   - [Accessibility](#accessibility)
   - [Obsidian Publish Support](#obsidian-publish-support)
@@ -641,6 +643,60 @@ is_canonical: true
 **Use Case:** Worldbuilders with elaborate taxonomies who don't want to retrofit existing notes to match Canvas Roots' expected values.
 
 **Status:** ✅ Complete in v0.9.4.
+
+---
+
+### Flatten Nested Properties
+
+> See [flatten-nested-properties.md](https://github.com/banisterious/obsidian-canvas-roots/blob/main/docs/planning/flatten-nested-properties.md) for detailed implementation plan.
+
+**Summary:** Add a "Flatten" action to nested property warnings in the Data Quality tab, allowing users to convert non-flat frontmatter structures to flat properties with a before/after preview.
+
+**Planned Features:**
+- Per-record "Flatten" button in Data Quality results
+- Modal with before/after YAML preview
+- Underscore-join flattening strategy (`parent_child`)
+- Collision detection with warnings
+- Support for simple nested objects and arrays of objects
+
+**Example:**
+```yaml
+# Before (nested)
+coordinates:
+  lat: 32.753177
+  long: -97.3327459
+
+# After (flattened)
+coordinates_lat: 32.753177
+coordinates_long: -97.3327459
+```
+
+**Use Case:** Users who imported data with nested YAML structures, or who have place notes with `coordinates: { lat, long }` format, can easily flatten them for better Obsidian compatibility.
+
+**Status:** Planned.
+
+---
+
+### Note Creation from Images
+
+**Summary:** Context menu actions to quickly create map or source notes from image files, pre-populating the note with a link to the image.
+
+**Context Menu Actions:**
+- **Add map note from map image** - Right-click an image file → Creates a new map note with the image embedded as the map background
+- **Add source note from source image** - Right-click an image file → Creates a new source note with the image linked as the source media
+
+**Workflow:**
+1. User right-clicks an image file (e.g., `old-map-1850.jpg` or `birth-certificate.png`)
+2. Selects the appropriate action from context menu
+3. Modal opens with name pre-filled from filename
+4. User completes remaining fields
+5. Note is created with proper frontmatter and image link
+
+**Use Case:** Researchers who have scanned documents or historical maps can quickly create properly structured notes without manually copying image paths.
+
+**Future Enhancement:** Smart filename parsing to extract metadata (year, location, document type) from structured filenames like `1930-US-Census-VT-Newport-Britch.jpg`.
+
+**Status:** Planned.
 
 ---
 
