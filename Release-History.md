@@ -39,18 +39,27 @@ For version-specific changes, see the [CHANGELOG](../CHANGELOG.md) and [GitHub R
 Support multiple methods for identifying Canvas Roots note types, avoiding conflicts with other plugins that use the `type` property.
 
 **Problem Solved:**
-- Canvas Roots uses `type: person` to identify note types
-- Other plugins (like Templater, dataview queries) may use `type` for different purposes
+- The generic `type` property conflicts with other plugins (Templater, Dataview, etc.)
 - Some users prefer tags (`#person`) over frontmatter properties
+- Need a namespaced property to avoid conflicts
+
+**New Standard: `cr_type`**
+
+New installations now use `cr_type` as the primary type property:
+```yaml
+cr_type: person
+```
+
+This aligns with the existing `cr_id` convention and avoids conflicts with other plugins.
 
 **Detection Methods (checked in order):**
-1. **`cr_type` property** - Namespaced to avoid conflicts (e.g., `cr_type: person`)
-2. **`type` property** - Legacy default for backwards compatibility (e.g., `type: person`)
-3. **Tags** - Fallback detection via tags (`#person`, `#place`, `#event`, `#source`, `#map`, `#organization`)
+1. **`cr_type` property** - New default, namespaced to avoid conflicts (e.g., `cr_type: person`)
+2. **`type` property** - Legacy fallback for existing vaults (e.g., `type: person`)
+3. **Tags** - Additional fallback via tags (`#person`, `#place`, `#event`, `#source`, `#map`, `#organization`)
    - Supports nested tags (e.g., `#genealogy/person`)
 
 **Settings:**
-- **Primary type property**: Choose between `type` (legacy) or `cr_type` (avoids conflicts)
+- **Primary type property**: Choose between `cr_type` (default) or `type` (legacy)
 - **Enable tag-based detection**: Toggle tags as fallback detection method
 
 **Supported Note Types:**
@@ -64,9 +73,10 @@ Support multiple methods for identifying Canvas Roots note types, avoiding confl
 - `proof_summary` - GPS proof summary notes
 
 **Backwards Compatibility:**
-- Default settings use `type` property (existing vaults work unchanged)
+- Existing users automatically keep `type` as their primary (migrated on first load)
+- Both properties are always checked (primary first, then fallback)
 - Person notes with `cr_id` but no explicit type are still detected as persons
-- All existing note types continue to work without modification
+- No migration of existing notes required
 
 ---
 
