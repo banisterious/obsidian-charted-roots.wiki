@@ -8,12 +8,11 @@ This document outlines planned features for Canvas Roots. For completed features
 
 - [Completed Features](#completed-features)
 - [Planned Features](#planned-features)
-  - [Export v2: Full Entity Export](#export-v2-full-entity-export)
-  - [Data Enhancement Pass](#data-enhancement-pass)
-  - [Type Customization](#type-customization)
-  - [Print & PDF Export](#print--pdf-export)
-  - [Research & Analysis Tools](#research--analysis-tools)
-  - [Transcript Nodes & Oral History](#transcript-nodes--oral-history)
+  - [Export v2: Full Entity Export](#export-v2-full-entity-export) ⚡ High
+  - [Data Enhancement Pass](#data-enhancement-pass) ⚡ High
+  - [Print & PDF Export](#print--pdf-export) 📋 Medium
+  - [Research & Analysis Tools](#research--analysis-tools) 📋 Medium
+  - [Transcript Nodes & Oral History](#transcript-nodes--oral-history) 💡 Low
 - [Future Considerations](#future-considerations)
 - [Known Limitations](#known-limitations)
 - [Contributing](#contributing)
@@ -48,33 +47,50 @@ For detailed implementation documentation of completed features, see [Release Hi
 
 ## Planned Features
 
+Features are prioritized to complete the data lifecycle: **import → enhance → export/share**.
+
+| Priority | Label | Description |
+|----------|-------|-------------|
+| ⚡ High | Core workflow | Completes essential data portability |
+| 📋 Medium | User value | Highly requested sharing/output features |
+| 💡 Low | Specialized | Advanced use cases, niche workflows |
+
+---
+
 ### Export v2: Full Entity Export
 
-**Summary:** Enhanced export functionality that includes events, sources, and places in addition to person notes. Ensures round-trip fidelity with GEDCOM Import v2.
+**Priority:** ⚡ High — Completes import/export round-trip with GEDCOM Import v2
 
-**Current Limitation:** All four exporters (GEDCOM 5.5.1, GEDCOM X, Gramps XML, CSV) only export person notes. Event notes, source notes, and place notes created by Import v2 are lost on export.
+**Summary:** Enhanced export functionality that includes events, sources, places, and media in addition to person notes. Ensures round-trip fidelity with GEDCOM Import v2 and enables complete data portability.
+
+**Current Limitation:** All four exporters (GEDCOM 5.5.1, GEDCOM X, Gramps XML, CSV) only export person notes. Event notes, source notes, place notes, and media files created by Import v2 are lost on export.
 
 **Planned Features:**
 - **Event Export:** Export all event notes linked to persons (30+ event types)
 - **Source Export:** Export source notes with citations linked to events
 - **Place Export:** Export place hierarchy with coordinates
+- **Media Export:** Bundle media files (images, documents, audio) in ZIP archive
+- **GEDCOM 7.0 Support:** Modern format with native media embedding
 - **Format-specific mappings:** GEDCOM tags, GEDCOM X facts, Gramps XML events
 - **Sensitive field redaction:** SSN and identity numbers automatically removed
-- **UI enhancements:** Checkboxes to include/exclude entity types
+- **UI enhancements:** Checkboxes to include/exclude entity types and media options
 
 **Supported Formats:**
-| Format | Events | Sources | Places |
-|--------|--------|---------|--------|
-| GEDCOM 5.5.1 | ✅ inline tags | ✅ SOUR records | ✅ PLAC hierarchy |
-| GEDCOM X | ✅ person facts | ✅ sourceDescriptions | ✅ placeDescriptions |
-| Gramps XML | ✅ event records | ✅ source records | ✅ placeobj records |
-| CSV | ✅ event rows | ✅ source rows | ✅ place rows |
+| Format | Events | Sources | Places | Media |
+|--------|--------|---------|--------|-------|
+| GEDCOM 5.5.1 | ✅ inline tags | ✅ SOUR records | ✅ PLAC hierarchy | ⚠️ limited OBJE |
+| GEDCOM 7.0 | ✅ inline tags | ✅ SOUR records | ✅ PLAC records | ✅ full OBJE support |
+| GEDCOM X | ✅ person facts | ✅ sourceDescriptions | ✅ placeDescriptions | ✅ artifacts |
+| Gramps XML | ✅ event records | ✅ source records | ✅ placeobj records | ✅ objects |
+| CSV | ✅ event rows | ✅ source rows | ✅ place rows | ✅ media rows |
 
 See [Export v2 Planning Document](https://github.com/banisterious/obsidian-canvas-roots/blob/main/docs/planning/export-v2.md) for implementation details.
 
 ---
 
 ### Data Enhancement Pass
+
+**Priority:** ⚡ High — Enables existing users to benefit from new entity types
 
 **Summary:** Upgrade existing vaults by creating missing linked entities from person note data. For users who imported GEDCOM before sources, events, and places were supported.
 
@@ -95,6 +111,8 @@ See [Export v2 Planning Document](https://github.com/banisterious/obsidian-canva
 
 ### Print & PDF Export
 
+**Priority:** 📋 Medium — Tangible output for sharing with family members
+
 **Summary:** Generate print-ready and PDF outputs of family trees and reports.
 
 **Export Types:**
@@ -112,6 +130,8 @@ See [Export v2 Planning Document](https://github.com/banisterious/obsidian-canva
 ---
 
 ### Research & Analysis Tools
+
+**Priority:** 📋 Medium — Analytics and tracking for serious researchers
 
 **Family Statistics Dashboard:**
 - Longevity analysis by generation/period
@@ -134,6 +154,8 @@ See [Export v2 Planning Document](https://github.com/banisterious/obsidian-canva
 ---
 
 ### Transcript Nodes & Oral History
+
+**Priority:** 💡 Low — Specialized for oral history researchers
 
 **Summary:** Time-stamped citations from audio/video with direct linking.
 
