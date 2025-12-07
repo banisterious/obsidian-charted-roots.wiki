@@ -4,6 +4,25 @@ This document defines all frontmatter properties recognized by Canvas Roots for 
 
 ---
 
+## Note Type Detection
+
+Canvas Roots uses multiple methods to identify note types, checked in this order:
+
+1. **`cr_type` property** (default for new installations) - Namespaced to avoid conflicts with other plugins
+2. **`type` property** (legacy) - Supported for backwards compatibility
+3. **Tags** - Optional fallback via tags like `#person`, `#place`, `#event`
+
+**Recommended:** Use `cr_type` for new notes to avoid conflicts with Templater, Dataview, and other plugins that use `type`.
+
+```yaml
+cr_type: person   # Recommended (new standard)
+type: person      # Also supported (legacy)
+```
+
+See [Flexible Note Type Detection](Release-History#flexible-note-type-detection-v0102) for configuration options.
+
+---
+
 ## Data Model Overview
 
 The following diagram shows how the main entity types relate to each other:
@@ -304,7 +323,8 @@ Canvas Roots can generate genealogical reference numbers:
 
 | Property | Type | Description | Example |
 |----------|------|-------------|---------|
-| `type` | `string` | Must be `"place"` | `"place"` |
+| `cr_type` | `string` | Must be `"place"` (recommended) | `"place"` |
+| `type` | `string` | Must be `"place"` (legacy, also supported) | `"place"` |
 | `cr_id` | `string` | Unique identifier for the place | `"place_abc123"` |
 
 ### Basic Information
@@ -390,7 +410,8 @@ Source notes document evidence and citations for genealogical research. Each sou
 
 | Property | Type | Description | Example |
 |----------|------|-------------|---------|
-| `type` | `string` | Must be `"source"` | `"source"` |
+| `cr_type` | `string` | Must be `"source"` (recommended) | `"source"` |
+| `type` | `string` | Must be `"source"` (legacy, also supported) | `"source"` |
 | `cr_id` | `string` | Unique identifier for the source | `"src_abc123"` |
 
 ### Basic Information
