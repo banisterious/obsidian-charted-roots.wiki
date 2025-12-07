@@ -9,6 +9,7 @@ For version-specific changes, see the [CHANGELOG](../CHANGELOG.md) and [GitHub R
 ## Table of Contents
 
 - [v0.10.x](#v010x)
+  - [Flexible Note Type Detection](#flexible-note-type-detection-v0102)
   - [GEDCOM Import v2](#gedcom-import-v2-v0101)
   - [Chronological Story Mapping](#chronological-story-mapping-v0100)
 - [v0.9.x](#v09x)
@@ -32,6 +33,42 @@ For version-specific changes, see the [CHANGELOG](../CHANGELOG.md) and [GitHub R
 ---
 
 ## v0.10.x
+
+### Flexible Note Type Detection (v0.10.2)
+
+Support multiple methods for identifying Canvas Roots note types, avoiding conflicts with other plugins that use the `type` property.
+
+**Problem Solved:**
+- Canvas Roots uses `type: person` to identify note types
+- Other plugins (like Templater, dataview queries) may use `type` for different purposes
+- Some users prefer tags (`#person`) over frontmatter properties
+
+**Detection Methods (checked in order):**
+1. **`cr_type` property** - Namespaced to avoid conflicts (e.g., `cr_type: person`)
+2. **`type` property** - Legacy default for backwards compatibility (e.g., `type: person`)
+3. **Tags** - Fallback detection via tags (`#person`, `#place`, `#event`, `#source`, `#map`, `#organization`)
+   - Supports nested tags (e.g., `#genealogy/person`)
+
+**Settings:**
+- **Primary type property**: Choose between `type` (legacy) or `cr_type` (avoids conflicts)
+- **Enable tag-based detection**: Toggle tags as fallback detection method
+
+**Supported Note Types:**
+- `person` - Person notes with family relationships
+- `place` - Place notes with geographic data
+- `event` - Event notes for chronological mapping
+- `source` - Source notes for evidence management
+- `map` - Custom map configuration notes
+- `organization` - Organization notes for hierarchies
+- `schema` - Schema validation notes
+- `proof_summary` - GPS proof summary notes
+
+**Backwards Compatibility:**
+- Default settings use `type` property (existing vaults work unchanged)
+- Person notes with `cr_id` but no explicit type are still detected as persons
+- All existing note types continue to work without modification
+
+---
 
 ### GEDCOM Import v2 (v0.10.1)
 
