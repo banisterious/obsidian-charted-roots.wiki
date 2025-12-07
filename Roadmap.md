@@ -25,6 +25,7 @@ For detailed implementation documentation of completed features, see [Release Hi
 
 | Version | Feature | Summary |
 |:-------:|---------|---------|
+| v0.10.3 | [Type Customization](Release-History#type-customization-v0103) | Full type managers for all note categories |
 | v0.10.2 | [Flexible Note Type Detection](Release-History#flexible-note-type-detection-v0102) | Support cr_type, tags, avoids conflicts |
 | v0.10.1 | [GEDCOM Import v2](Release-History#gedcom-import-v2-v0101) | Enhanced import with sources, events, and places |
 | v0.10.0 | [Chronological Story Mapping](Release-History#chronological-story-mapping-v0100) | Event notes, timelines, narrative support |
@@ -62,25 +63,6 @@ For detailed implementation documentation of completed features, see [Release Hi
 - Re-parse GEDCOM for Sources: Match individuals to existing notes, extract `SOUR` records
 - Preview mode before committing changes
 - New card in Import/Export tab: "Enhance existing data"
-
----
-
-### Type Customization
-
-**Summary:** Allow users to customize the appearance of built-in types (relationship types, source types, event types, etc.) including icons, display names, and colors.
-
-**Problem:**
-- Built-in types have hardcoded icons, colors, and display names
-- Users may want terminology that matches their domain
-- Value aliases map terminology but don't allow visual customization
-
-**Planned Features:**
-- Per-type customization of display name, icon, and color
-- Support for: relationship types, event types, source types, organization types, place categories
-- Integration with tree generation, timeline, and Control Center
-
-**Future Enhancement:**
-- Full type editor to add/edit/delete types entirely
 
 ---
 
