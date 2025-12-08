@@ -476,6 +476,24 @@ This approach handles cases where parent places themselves may be duplicates. Fo
 - "Hartford, Hartford County, Connecticut" vs "Hartford, Oxfordshire, England" (different parents)
 - "Washington, Wilkes County" vs "Washington, D.C." (different parents)
 
+### Sorting and Filtering
+
+The controls bar at the top of the modal lets you manage large lists of duplicates:
+
+**Sort options:**
+- **Most duplicates** (default): Groups with the most duplicate notes first
+- **Fewest duplicates**: Groups with only 2 notes first
+- **Name (A-Z)**: Alphabetical by place name
+- **Name (Z-A)**: Reverse alphabetical
+
+**Filter options:**
+- **All groups**: Show all detected duplicate groups
+- **Pending only**: Hide groups that have already been merged
+- **Has note content**: Only show groups where at least one note has body text
+- **Has coordinates**: Only show groups where at least one note has coordinates
+
+The status display shows how many groups are currently visible (e.g., "Showing 12 of 45 groups").
+
 ### Understanding the Interface
 
 Each duplicate group shows:
@@ -511,11 +529,15 @@ Higher scores indicate more complete and better-connected place notes.
    - Left-click: Open in new tab
    - Right-click: Choose "Open to the right" or "Open in new window"
 3. **Select canonical**: Click "Select as canonical" on the note you want to keep
-4. **Repeat for each group**
-5. **Click Merge**: The merge operation will:
+4. **Rename if needed**: Click the edit icon next to "Final filename" to change the filename
+   - Useful for removing "-2" suffixes from auto-generated duplicate names
+   - The file will be renamed after the merge completes
+5. **Repeat for each group**
+6. **Click Merge**: The merge operation will:
    - Update all references in person notes to point to the canonical place
-   - Preserve any unique content from merged notes
-   - Delete the redundant place notes
+   - Re-parent any child places to point to the canonical
+   - Rename the canonical file (if a new filename was specified)
+   - Move duplicate notes to trash
 
 ### Best Practices
 
