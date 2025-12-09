@@ -216,6 +216,16 @@ See [Export v2 Planning Document](https://github.com/banisterious/obsidian-canva
 | **Cohort Analysis** | People sharing characteristics (occupation, location, time period) |
 | **Prosopography** | Collective biography of a defined group |
 
+**Creative Writing Reports:**
+
+| Report | Description |
+|--------|-------------|
+| **Character Arc** | Single character's journey: events, relationships formed/lost |
+| **Scene Outline** | Events organized by chapter/book with POV, setting, participants |
+| **POV Coverage** | Which events are witnessed by which POV characters |
+| **Subplot Timeline** | Events filtered by group tag with arc status and intersections |
+| **Appearances by Book** | Character presence across volumes in a series |
+
 ---
 
 #### Output Formats
