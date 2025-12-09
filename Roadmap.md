@@ -282,6 +282,8 @@ These reports are under consideration for later phases:
 | **Conflicting Evidence** | Facts with contradictory sources |
 | **Gaps Report** | Missing vital records by generation |
 
+See [Reports Planning Document](https://github.com/banisterious/obsidian-canvas-roots/blob/main/docs/planning/reports.md) for implementation details and output examples.
+
 ---
 
 ### Research & Analysis Tools
