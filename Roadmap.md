@@ -77,9 +77,8 @@ Features are prioritized to complete the data lifecycle: **import → enhance �
 | 4 | Configurable normalization | Medium | Option to skip sex normalization or use custom rules |
 
 **User personas:**
-- **Genealogist:** Uses `sex` field with GEDCOM M/F values (current behavior)
-- **Fiction writer:** Uses `gender_identity` for character identity, `sex` optional
-- **Worldbuilder:** Defines custom sex/gender values via Schema for their universe
+- **Genealogist:** Uses `sex` field with GEDCOM M/F values; optionally `gender_identity` for living relatives or LGBTQ+ research
+- **Fiction writer / Worldbuilder:** Custom sex values via Schema, `gender_identity` field, flexible normalization
 
 **Implementation notes:**
 - Phase 2 already works—the [Schema system](Release-History#schema-validation-v063) supports `enum` types with custom `values` arrays, scoped by collection/universe
