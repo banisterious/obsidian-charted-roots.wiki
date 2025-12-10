@@ -159,6 +159,45 @@ Large trees with complex relationships take longer. Try:
 - Check for encoding issues (should be UTF-8)
 - Try importing a smaller subset first
 
+## Events
+
+### How do I associate events with families or organizations?
+
+Use the `groups` property on event notes to tag them with families, factions, lineages, or organizations:
+
+```yaml
+cr_type: event
+title: "Smith Family moves to Boston"
+event_type: residence
+date: 1892
+place: "[[Boston, Massachusetts]]"
+groups:
+  - "Smith Family"
+  - "Irish Immigrants"
+```
+
+This enables:
+- **Filtering** timeline exports by group/faction
+- **Organizing** events by family branch or lineage
+- **Tracking** organizational history (guilds, houses, companies)
+
+For worldbuilding, you can tag events with nations, factions, or power structures:
+
+```yaml
+groups:
+  - "House Stark"
+  - "The North"
+```
+
+See [Events & Timelines: Groups and Factions](Events-And-Timelines#groups-and-factions) for more details.
+
+### What's the difference between `groups` and organization notes?
+
+- **`groups`**: Free-text tags for filtering and organizing events. Quick and flexible.
+- **Organization notes**: Full entity notes with `cr_type: organization`, hierarchies, membership tracking, and structured data.
+
+Use `groups` for lightweight tagging. Use organization notes when you need to track members, roles, parent organizations, or other structured relationships.
+
 ## Property Aliases
 
 ### Can I use the same property name for different entity types?
