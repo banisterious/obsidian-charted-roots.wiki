@@ -431,6 +431,32 @@ oral_facts:
 
 These features are under consideration but not yet prioritized.
 
+### Ghost Nodes for Unresolved Links
+
+**Priority:** 📋 Medium — Visualize incomplete data structures
+
+**Summary:** Display "ghost" or "stub" nodes on canvases for wikilinks in relationship fields that don't resolve to existing notes or notes lacking a `cr_id`. This allows users to visualize the complete intended structure of their family tree or world even when some notes are incomplete or missing.
+
+**Use Cases:**
+- **Work-in-progress trees:** See the full intended structure while still creating notes
+- **GEDCOM import preview:** Visualize what the tree would look like before all notes are created
+- **Research planning:** Show known relationships to people you haven't researched yet
+- **Worldbuilding:** Visualize mentioned-but-not-yet-documented characters, places, or organizations
+
+**Scope:** All entity types (people, places, organizations, events).
+
+**Features:**
+- Parse wikilinks in relationship fields (father, mother, spouse, parent_place, etc.) that don't resolve to files
+- Display stub nodes with distinct styling (dashed borders, muted colors, or "?" indicator)
+- Show inferred context on ghost nodes (e.g., if referenced as "father", display "Father of [X]")
+- Click-to-create action: clicking a ghost node offers to create the note with pre-filled relationships
+
+**Technical Approach:**
+1. During canvas generation, collect all wikilinks from relationship fields
+2. Check each link against resolved files and `cr_id` mappings
+3. For unresolved links, create placeholder nodes with ghost styling
+4. Populate ghost nodes with relationship context inferred from the referencing property
+
 ### Research Tracking
 
 Advanced research workflow tools for serious genealogists:
