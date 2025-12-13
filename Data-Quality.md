@@ -34,7 +34,7 @@ Run this early — it ensures the family graph is internally consistent. If a ch
 Converts varied date formats (`15 Mar 1920`, `Mar 15, 1920`, etc.) to the standard `YYYY-MM-DD` format. Standardized dates enable proper sorting, filtering, and age calculations.
 
 ### Step 4: Normalize Gender Values
-**Location:** Control Center → Data Quality tab → "Normalize gender values"
+**Location:** Control Center → Data Quality tab → "Normalize sex values"
 
 Converts `M`, `Male`, `F`, `Female` to canonical `male`/`female` values. Consistent gender values are required for parent role validation (father vs. mother).
 
