@@ -2,6 +2,27 @@
 
 Canvas Roots supports importing and exporting family data in GEDCOM, Gramps XML, and CSV formats.
 
+## Table of Contents
+
+- [GEDCOM Import/Export](#gedcom-importexport)
+  - [Importing a GEDCOM File](#importing-a-gedcom-file)
+  - [After Import](#after-import)
+  - [Duplicate Handling](#duplicate-handling)
+  - [Exporting to GEDCOM](#exporting-to-gedcom)
+  - [Privacy Protection for Export](#privacy-protection-for-export)
+- [Gramps XML Import](#gramps-xml-import)
+  - [Supported File Formats](#supported-file-formats)
+  - [Importing a Gramps File](#importing-a-gramps-file)
+  - [What Gets Created](#what-gets-created)
+  - [Place Linking](#place-linking)
+  - [Supported Event Types](#supported-event-types)
+  - [Limitations](#limitations)
+- [CSV Import/Export](#csv-importexport)
+  - [Importing from CSV/TSV](#importing-from-csvtsv)
+  - [Exporting to CSV](#exporting-to-csv)
+  - [Format Comparison](#format-comparison)
+- [Selective Branch Export](#selective-branch-export)
+
 ## GEDCOM Import/Export
 
 Canvas Roots provides full round-trip support for GEDCOM 5.5.1 format, allowing you to import family trees from popular genealogy software and export your Obsidian data back to GEDCOM format.
