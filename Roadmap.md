@@ -14,6 +14,7 @@ This document outlines planned features for Canvas Roots. For completed features
   - [Calendarium Integration](#calendarium-integration) 📋 Medium
   - [Reports & Print Export](#reports--print-export) 📋 Medium
   - [Statistics Dashboard](#statistics-dashboard) 📋 Medium
+  - [Dynamic Note Content](#dynamic-note-content) 📋 Medium
   - [Transcript Nodes & Oral History](#transcript-nodes--oral-history) 💡 Low
   - [Step & Adoptive Parent Support](#step--adoptive-parent-support) 💡 Low
 - [Future Considerations](#future-considerations)
@@ -507,6 +508,127 @@ Canvas Roots supports [user-defined schemas](Release-History#schema-validation-v
 2. **Completeness scores** — Birth/death/source coverage
 3. **Top lists** — Surnames, locations, occupations, sources
 4. **Quality metrics** — Unsourced, orphans, missing vitals
+
+---
+
+### Dynamic Note Content
+
+**Priority:** 📋 Medium — Live computed content in person notes
+
+**Summary:** Render dynamic, computed content within person notes using code blocks. Content updates live from vault data, with the option to "freeze" to static markdown for editing or export.
+
+**Problem Statement:**
+
+Person notes currently contain only frontmatter and user-written content. Users wanting to see computed data (timelines, relationship lists, statistics) must navigate to Control Center or other views. This breaks the "note as single source of truth" mental model.
+
+---
+
+#### Code Block Types
+
+| Block | Description |
+|-------|-------------|
+| `cr-timeline` | Chronological list of events linked to this person |
+| `cr-relationships` | Family relationships (parents, spouse, children) with links |
+| `cr-sources` | Sources citing this person with quality indicators |
+| `cr-statistics` | Research coverage, source count, completeness % |
+| `cr-places` | Places associated with this person's events |
+
+**Example Usage:**
+
+~~~markdown
+## Timeline
+```cr-timeline
+```
+
+## Family
+```cr-relationships
+type: immediate
+```
+
+## Sources
+```cr-sources
+sort: quality
+```
+~~~
+
+---
+
+#### Rendered Output
+
+Code blocks render as styled containers with:
+- **Header bar** with block type and toolbar
+- **Live content** computed from vault data
+- **Toolbar actions**: Copy to clipboard, Convert to markdown, Refresh
+
+**Timeline Example:**
+```
+┌─────────────────────────────────────────────┐
+│ Timeline                          [⋮] [📋] │
+├─────────────────────────────────────────────┤
+│ • 1845 — Born in [[Dublin, Ireland]]        │
+│ • 1867 — Married [[Jane Smith]]             │
+│ • 1890 — Resided in [[Boston, MA]]          │
+│ • 1912 — Died in [[Boston, MA]]             │
+└─────────────────────────────────────────────┘
+```
+
+---
+
+#### Freeze to Markdown
+
+Users can convert live code blocks to static markdown for:
+- **Manual editing**: Add notes, reorder, customize formatting
+- **Export compatibility**: Static markdown works everywhere
+- **Historical snapshots**: Preserve state at a point in time
+- **Performance**: Reduce live queries in large vaults
+
+**Conversion Process:**
+1. Click "Convert to markdown" in toolbar
+2. Code block replaced with rendered content
+3. Comment marker added for provenance:
+
+```markdown
+## Timeline
+<!-- cr-timeline: frozen 2025-12-14 -->
+- **1845** — Born in [[Dublin, Ireland]]
+- **1867** — Married [[Jane Smith]]
+- **1912** — Died in [[Boston, MA]]
+```
+
+**Refresh Frozen Content:**
+- Context menu on frozen sections: "Refresh from live data"
+- Shows diff or replaces content
+- Updates timestamp marker
+
+---
+
+#### Configuration Options
+
+Code blocks accept optional parameters:
+
+```
+```cr-timeline
+sort: chronological | reverse
+include: birth, death, marriage, residence
+exclude: occupation
+limit: 10
+```
+```
+
+```
+```cr-relationships
+type: immediate | extended | all
+include: parents, spouse, children, siblings
+```
+```
+
+---
+
+#### v1 Priorities
+
+1. **cr-timeline** — Most requested, high value for viewing person history
+2. **cr-relationships** — Core genealogy use case
+3. **Freeze to markdown** — Essential for export and editing workflows
 
 ---
 
