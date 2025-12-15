@@ -491,7 +491,7 @@ Shared filtering controls used by both dashboard and reports:
 2. Report Modal with scope configuration
 3. Markdown generation with wikilinks
 
-See [Reports Planning Document](https://github.com/banisterious/obsidian-canvas-roots/blob/main/docs/planning/reports.md) for output examples.
+See [Statistics & Reports Planning Document](https://github.com/banisterious/obsidian-canvas-roots/blob/main/docs/planning/statistics-and-reports.md) for implementation details and output examples.
 
 ---
 
