@@ -608,6 +608,75 @@ include: parents, spouse, children, siblings
 
 ---
 
+#### Inserting Code Blocks
+
+Multiple methods for adding dynamic content blocks to notes:
+
+| Method | Description |
+|--------|-------------|
+| **Person note template** | Include blocks in default note body (settings toggle) |
+| **Command palette** | "Canvas Roots: Insert Timeline", "Insert Relationships", etc. |
+| **Slash commands** | `/cr-timeline`, `/cr-relationships`, `/cr-sources` |
+| **Manual typing** | Type code block syntax directly |
+
+**Template Integration:**
+
+Settings option to include default dynamic blocks in new person notes:
+
+```
+Preferences → Note templates → Include dynamic content blocks
+  ☑ Timeline
+  ☑ Relationships
+  ☐ Sources
+  ☐ Statistics
+```
+
+When enabled, new person notes are created with the selected blocks in the body. Users can delete unwanted blocks or add more via command palette.
+
+**Bulk Addition:**
+
+Command palette action "Add dynamic content to existing notes" opens a modal to:
+1. Select which block types to add
+2. Choose target notes (all people, specific collection, selection)
+3. Preview changes before applying
+
+---
+
+#### Rendering Behavior
+
+**When Content Renders:**
+
+| Trigger | Behavior |
+|---------|----------|
+| **Note open** | Blocks render when note is opened in reading view |
+| **Manual refresh** | Toolbar refresh button re-computes content |
+| **Auto-refresh** | Optional setting to watch for vault changes (debounced) |
+
+**Default Behavior:**
+- Render on note open (always)
+- Manual refresh via toolbar (always available)
+- Auto-refresh disabled by default (performance)
+
+**Auto-Refresh Setting:**
+
+```
+Preferences → Dynamic content → Auto-refresh on vault changes
+  ☐ Enabled (may impact performance in large vaults)
+  Debounce delay: [500] ms
+```
+
+When enabled, blocks re-render when:
+- Linked notes are modified (e.g., spouse's death date added)
+- New events/sources are linked to this person
+- Related entity properties change
+
+**Performance Considerations:**
+- Content computation is cached per note session
+- Cache invalidated on manual refresh or vault change (if auto-refresh enabled)
+- Large vaults (1000+ people) should use manual refresh to avoid lag
+
+---
+
 #### v1 Priorities
 
 1. **cr-timeline** — Most requested, high value for viewing person history
