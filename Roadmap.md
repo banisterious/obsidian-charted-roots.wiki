@@ -268,6 +268,8 @@ oral_facts:
 
 **Summary:** Distinguish biological, step, and adoptive parent relationships in person notes. Prevents false parent claim conflicts when GEDCOM files contain non-biological parent relationships.
 
+> **Note:** This feature is complementary to the existing [Custom Relationships](Custom-Relationships) feature. Custom Relationships handles non-parental extended relationships (godparents, mentors, witnesses), while Step & Adoptive Parent Support addresses parental relationship types that directly affect family tree structure and ancestor/descendant calculations.
+
 **Problem Statement:**
 
 Canvas Roots currently assumes all parent relationships are biological. When GEDCOM files contain step-parent or adoptive relationships (via `PEDI` tags), these are imported as primary parent claims, triggering false conflicts.
