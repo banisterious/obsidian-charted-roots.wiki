@@ -12,7 +12,7 @@ This document outlines planned features for Canvas Roots. For completed features
   - [Post-Import Cleanup Wizard](#post-import-cleanup-wizard) 📋 Medium
   - [Configurable Normalization](#configurable-normalization) 📋 Medium
   - [Transcript Nodes & Oral History](#transcript-nodes--oral-history) 💡 Low
-  - [Step & Adoptive Parent Support](#step--adoptive-parent-support) 💡 Low
+  - [Step & Adoptive Parent Support](#step--adoptive-parent-support) 📋 Medium
 - [Future Considerations](#future-considerations)
 - [Known Limitations](#known-limitations)
 - [Contributing](#contributing)
@@ -264,7 +264,7 @@ oral_facts:
 
 ### Step & Adoptive Parent Support
 
-**Priority:** 💡 Low — Specialized for blended families and adoption records
+**Priority:** 📋 Medium — Import fidelity for GEDCOM data with non-biological relationships
 
 **Summary:** Distinguish biological, step, and adoptive parent relationships in person notes. Prevents false parent claim conflicts when GEDCOM files contain non-biological parent relationships.
 
