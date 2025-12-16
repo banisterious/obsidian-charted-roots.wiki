@@ -378,10 +378,6 @@ Expand Data Quality → Data Analysis scope options beyond folder-based filterin
 
 This requires generalizing the `DataQualityIssue` interface to support multiple note types instead of just `PersonNode`.
 
-### Note Creation from Images
-
-Context menu actions to create map or source notes from image files, pre-populating with image link.
-
 ### Person Note Templates
 
 Pre-configured templates for different use cases: Researcher (full fields with sources), Casual User (minimal), World-Builder (with universe/fictional dates), Quick Add (bare minimum).
