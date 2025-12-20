@@ -344,6 +344,8 @@ After a GEDCOM import (especially from a file with data quality issues), users f
 - Add new generator methods to `ReportGenerator`
 - Add new render methods to `PdfReportRenderer`
 
+See [Extended Report Types Planning Document](https://github.com/banisterious/obsidian-canvas-roots/blob/main/docs/planning/extended-report-types.md) for implementation details.
+
 ---
 
 ### Universe Management Enhancements
