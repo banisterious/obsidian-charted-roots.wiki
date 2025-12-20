@@ -10,6 +10,8 @@ This document outlines planned features for Canvas Roots. For completed features
 - [Planned Features](#planned-features)
   - [Calendarium Integration](#calendarium-integration) ⚡ High
   - [Post-Import Cleanup Wizard](#post-import-cleanup-wizard) 📋 Medium
+  - [Extended Report Types](#extended-report-types) 📋 Medium
+  - [Universal Media Linking](#universal-media-linking) 📋 Medium
   - [Universe Management Enhancements](#universe-management-enhancements) 💡 Low
   - [Transcript Nodes & Oral History](#transcript-nodes--oral-history) 💡 Low
 - [Future Considerations](#future-considerations)
@@ -218,6 +220,116 @@ After a GEDCOM import (especially from a file with data quality issues), users f
 
 **Documentation:**
 - See [Data Quality: Post-Import Cleanup Workflow](Data-Quality#post-import-cleanup-workflow) for manual workflow
+
+---
+
+### Extended Report Types
+
+**Priority:** 📋 Medium — Additional report types for sources, events, and places
+
+**Summary:** Expand the report generator with new report types: a person-focused source documentation report, a vault-wide timeline report, and a place-based summary report. These complement the existing genealogical reports and leverage data from the Sources, Events, and Places tabs.
+
+**Proposed Reports:**
+
+| Report | Category | Description |
+|--------|----------|-------------|
+| **Source Summary** | Person | All sources cited for a person, grouped by fact type, with quality classification and gaps |
+| **Timeline Report** | Event | Chronological list of events with dates, participants, places, and sources |
+| **Place Summary** | Place | All events at a location, people associated with the place (born, died, resided) |
+
+**Source Summary Options:**
+- Root person picker
+- Group by fact type (birth, death, marriage, etc.)
+- Show source quality classification (primary/secondary/derivative)
+- Include citation details and repository info
+- Show confidence levels per fact
+- Highlight unsourced facts (gaps analysis)
+
+**Timeline Report Options:**
+- Date range filter (from/to)
+- Event type filter (birth, death, marriage, military, etc.)
+- Person/family filter (events involving specific people)
+- Grouping: by year, decade, or person
+- Include sources toggle
+
+**Place Summary Options:**
+- Root place picker
+- Include child places toggle
+- Date range filter
+- Event type filter
+- Include coordinates and map reference
+
+**UI Integration:**
+- Add report category selector to Report Generator modal (Genealogical / Timeline / Place)
+- Reuse existing PDF export infrastructure
+- Same output options: Save to vault, Download as MD, Download as PDF
+
+**Technical Approach:**
+- Reuse `EventService` for timeline data
+- Reuse `PlaceGraphService` for place hierarchy and associations
+- Add new generator methods to `ReportGenerator`
+- Add new render methods to `PdfReportRenderer`
+
+---
+
+### Universal Media Linking
+
+**Priority:** 📋 Medium — Enable media attachments for all entity types
+
+**Summary:** Extend the `media` property (currently only supported on Source notes) to Person, Event, Place, and Organization notes. This enables linking images, documents, and other media files to any entity type and provides foundation for Gramps Package (`.gpkg`) import support.
+
+**Current State:**
+- Only Source notes support the `media` property
+- Bulk Source-Image Linking tool links images to sources
+- Family Chart thumbnails not yet implemented
+
+**Proposed Changes:**
+
+| Entity Type | Media Support | Use Cases |
+|-------------|---------------|-----------|
+| **Person** | Multiple media | Photos, portraits, scanned documents |
+| **Event** | Multiple media | Ceremony photos, certificates, newspaper clippings |
+| **Place** | Multiple media | Location photos, historical maps, property records |
+| **Organization** | Multiple media | Logos, documents, group photos |
+| **Source** | Multiple media | ✅ Already supported |
+
+**Features:**
+- `media` property accepts array of wikilinks to image/document files
+- First media item serves as display thumbnail (Gramps convention)
+- "Link Media" action available in context menu for all entity types
+- Bulk media linking tool extended beyond sources
+
+**Family Chart Integration:**
+- Display first media item as thumbnail on person nodes
+- Configurable thumbnail size and position
+- Fallback to initials or icon when no media present
+
+**Gramps Package Import:**
+- `.gpkg` files bundle media with XML data
+- Import extracts media files to configurable folder
+- Links media to corresponding entity notes
+- Preserves media ordering (first = primary)
+
+**UI Integration:**
+- Context menu: "Link Media" action for Person, Event, Place, Organization
+- Control Center: Media column/indicator in entity tables
+- Person note: Media gallery section (similar to Source notes)
+- Canvas nodes: Optional thumbnail display
+
+**Technical Approach:**
+- Extend `NoteTypeSchema` to include `media` property for all entity types
+- Add `MediaService` with entity-agnostic linking methods
+- Extend Gramps import to handle `.gpkg` media extraction
+- Add thumbnail rendering to `CanvasNodeRenderer`
+
+**Phased Implementation:**
+
+| Phase | Scope |
+|-------|-------|
+| **Phase 1** | Add `media` property to Person, Event, Place, Organization schemas |
+| **Phase 2** | Context menu actions and bulk linking tool |
+| **Phase 3** | Family Chart thumbnail display |
+| **Phase 4** | Gramps Package (`.gpkg`) import with media extraction |
 
 ---
 
