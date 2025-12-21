@@ -26,7 +26,7 @@
 - [Dynamic Note Content](Dynamic-Note-Content)
 
 ### Visualization & Output
-- [Tree Generation](Tree-Generation)
+- [Canvas Trees](Canvas-Trees)
 - [Tree Preview](Tree-Preview)
 - [Statistics & Reports](Statistics-And-Reports)
 
