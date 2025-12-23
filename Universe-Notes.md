@@ -167,9 +167,9 @@ erDiagram
 
 The Universes tab is always visible in the Control Center, providing easy access to universe management.
 
-### Quick Actions
+### Quick Actions Card
 
-The tab displays a tile-based quick actions bar with three options:
+The first card provides quick access to universe-related features:
 
 | Tile | Description |
 |------|-------------|
@@ -179,7 +179,7 @@ The tab displays a tile-based quick actions bar with three options:
 
 ### Your Universes Card
 
-When you have universes, the card lists all universe notes with:
+The second card lists all universe notes with:
 - Universe name and description
 - Entity counts (people, events, places, sources, organizations)
 - Click to open the universe note
