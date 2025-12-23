@@ -167,19 +167,19 @@ erDiagram
 
 The Universes tab is always visible in the Control Center, providing easy access to universe management.
 
-### Getting Started (Empty State)
+### Quick Actions
 
-When no universes exist, the tab displays a helpful tile-based interface with three options:
+The tab displays a tile-based quick actions bar with three options:
 
 | Tile | Description |
 |------|-------------|
-| **Create Universe** | Opens the Create Universe wizard to set up your first fictional world |
+| **Create Universe** | Opens the Create Universe wizard to set up a new fictional world |
 | **Date Systems** | Links to the Events tab to learn about custom calendars |
 | **Custom Maps** | Links to the Places tab to learn about custom geographic maps |
 
 ### Your Universes Card
 
-When you have universes, this card lists all universe notes with:
+When you have universes, the card lists all universe notes with:
 - Universe name and description
 - Entity counts (people, events, places, sources, organizations)
 - Click to open the universe note
