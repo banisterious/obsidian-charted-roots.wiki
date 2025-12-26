@@ -22,7 +22,6 @@ Canvas Roots provides styling options for generated canvas trees within the JSON
 ### Access Settings
 
 - **Control Center** → Visual Trees tab → Styling section
-- **Plugin settings** → Settings → Canvas Roots → Canvas styling
 
 ### Node Coloring Schemes
 
@@ -219,9 +218,8 @@ Customize the appearance of frozen media galleries that use `[!info|cr-frozen-ga
 Node width, height, and spacing for generated canvas trees are not CSS-controlled. These settings are configured in:
 
 - **Control Center** → Visual Trees tab → Layout section
-- **Plugin settings** → Settings → Canvas Roots → Layout settings
 
-The Style Settings panel includes an informational note pointing to these locations.
+The Style Settings panel includes an informational note pointing to this location.
 
 ## CSS Customization
 
