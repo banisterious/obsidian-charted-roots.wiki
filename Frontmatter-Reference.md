@@ -533,9 +533,13 @@ Sources can link to media files (images, scans, documents) in the vault:
 
 | Property | Type | Description | Example |
 |----------|------|-------------|---------|
-| `media` | `string` | Wikilink to first media file | `"[[census-1900-smith.jpg]]"` |
-| `media_2` | `string` | Wikilink to second media file | `"[[census-1900-smith-p2.jpg]]"` |
-| `media_3` | `string` | Continue pattern for additional files | ... |
+| `media` | `string[]` | Array of wikilinks to media files | See below |
+
+```yaml
+media:
+  - "[[census-1900-smith-p1.jpg]]"
+  - "[[census-1900-smith-p2.jpg]]"
+```
 
 ### Citation Override
 
@@ -545,15 +549,24 @@ Sources can link to media files (images, scans, documents) in the vault:
 
 ---
 
-## Linking Sources to Person Notes
+## Linking Sources to Person and Event Notes
 
-Sources are linked to person notes using the `source` property (with indexed properties for multiple sources):
+Sources are linked to person and event notes using the `sources` property as a YAML array:
 
 | Property | Type | Description | Example |
 |----------|------|-------------|---------|
-| `source` | `string` | Wikilink to first source | `"[[1900 US Census - Smith Family]]"` |
-| `source_2` | `string` | Wikilink to second source | `"[[1910 US Census - Smith Family]]"` |
-| `source_3` | `string` | Continue pattern for additional sources | ... |
+| `sources` | `string[]` | Array of wikilinks to source notes | See below |
+
+**Recommended format (array):**
+
+```yaml
+sources:
+  - "[[1900 US Census - Smith Family]]"
+  - "[[1910 US Census - Smith Family]]"
+  - "[[Birth Certificate - John Smith]]"
+```
+
+> **Note:** An older indexed format (`source`, `source_2`, `source_3`...) is no longer supported as of v0.17.0. If you have notes using this format, use the Cleanup Wizard (Step 6: Source Migration) to convert them to the array format.
 
 ---
 
@@ -861,6 +874,7 @@ All person note properties can be aliased:
 | Dates | `born`, `died` |
 | Places | `birth_place`, `death_place` |
 | Relationships | `father`, `father_id`, `mother`, `mother_id`, `spouse`, `spouse_id`, `child`, `children_id` |
+| Sources | `sources` |
 | Other | `occupation`, `universe`, `image`, `sourced_facts`, `relationships` |
 
 ### Tips
@@ -968,6 +982,9 @@ ahnentafel: 1
 media:
   - "[[john-smith-portrait.jpg]]"
   - "[[smith-family-photo-1920.jpg]]"
+sources:
+  - "[[1900 US Census - Smith Family]]"
+  - "[[Birth Certificate - John Robert Smith]]"
 sourced_facts:
   birth_date:
     sources:

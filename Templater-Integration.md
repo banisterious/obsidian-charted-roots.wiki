@@ -95,7 +95,7 @@ name: <% tp.file.title %>
 
 ### Person Note Template
 
-```yaml
+~~~markdown
 ---
 cr_id: <% tp.user.generateCrId() %>
 cr_type: person
@@ -106,13 +106,24 @@ father: ""
 mother: ""
 spouses: []
 children: []
+sources: []
 group_name: ""
 ---
 
 ## Biography
 
-## Sources
+## Family
+
+```canvas-roots-relationships
+type: immediate
 ```
+
+## Timeline
+
+```canvas-roots-timeline
+sort: chronological
+```
+~~~
 
 ### Place Note Template
 
@@ -146,12 +157,11 @@ date: ""
 date_precision: unknown
 person: ""
 place: ""
+sources: []
 confidence: unknown
 ---
 
 ## Description
-
-## Sources
 ```
 
 ### Source Note Template
@@ -219,5 +229,6 @@ If you previously used a different ID format (like timestamps), Canvas Roots wil
 ## Related Documentation
 
 - [Data Entry](Data-Entry) - Creating person notes
+- [Dynamic Note Content](Dynamic-Note-Content) - Timeline, relationships, and media blocks
 - [Frontmatter Reference](Frontmatter-Reference) - Complete property documentation
 - [Context Menus](Context-Menus) - Add essential properties action
