@@ -48,7 +48,7 @@ Each custom map is stored as a note with `cr_type: map` frontmatter, containing 
 
 4. Click **Create**
 
-The map note is created in your configured maps folder (Preferences → Canvas Roots → Folders).
+The map note is created in your configured maps folder (Control Center → Preferences → Folder locations).
 
 ### From JSON Import
 
