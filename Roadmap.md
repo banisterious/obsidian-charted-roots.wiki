@@ -17,7 +17,6 @@ This document outlines planned features for Canvas Roots. For completed features
   - [Research Tracking](#research-tracking)
   - [Dynasty Management](#dynasty-management)
   - [Universe Batch Operations](#universe-batch-operations)
-  - [Data Analysis Scope Expansion](#data-analysis-scope-expansion)
   - [Import Wizard Filename Parser Enhancements](#import-wizard-filename-parser-enhancements)
   - [Person Note Templates](#person-note-templates)
   - [Accessibility](#accessibility)
@@ -288,21 +287,6 @@ Bulk operations for managing entities across universes:
 - Move entities between universes
 - Bulk universe assignment to existing entities
 - Universe merge/split tools
-
-### Data Analysis Scope Expansion
-
-Expand Data Quality → Data Analysis scope options beyond folder-based filtering to include note type filtering:
-
-**Current scope options:**
-- All records (main tree)
-- Staging folder only
-
-**Proposed additions:**
-- Filter by note type (Person, Place, Event, Source, etc.)
-- Combined folder + note type filtering
-- Note-type-specific validations (e.g., place notes check for missing coordinates, person notes check for missing birth date)
-
-This requires generalizing the `DataQualityIssue` interface to support multiple note types instead of just `PersonNode`.
 
 ### Import Wizard Filename Parser Enhancements
 
