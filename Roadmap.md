@@ -18,7 +18,6 @@ This document outlines planned features for Canvas Roots. For completed features
   - [Universe Batch Operations](#universe-batch-operations)
   - [Import Wizard Filename Parser Enhancements](#import-wizard-filename-parser-enhancements)
   - [Accessibility](#accessibility)
-  - [Obsidian Publish Support](#obsidian-publish-support)
 - [Known Limitations](#known-limitations)
 - [Contributing](#contributing)
 
@@ -281,10 +280,6 @@ This pattern is already documented as a [recommended naming convention](Evidence
 - High contrast mode
 - Keyboard navigation
 - WCAG AA compliance
-
-### Obsidian Publish Support
-
-Static HTML/SVG tree generation for Publish sites with privacy-aware export.
 
 ---
 
