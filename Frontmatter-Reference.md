@@ -159,8 +159,8 @@ erDiagram
 |----------|------|-------------|---------|
 | `name` | `string` | Display name of the person | `"John Robert Smith"` |
 | `nickname` | `string` | Informal name, pet name, or alternate identity | `"Jack"`, `"The Colonel"` |
-| `born` | `string` | Birth date (YYYY, YYYY-MM, or YYYY-MM-DD) | `"1888-05-15"` |
-| `died` | `string` | Death date (YYYY, YYYY-MM, or YYYY-MM-DD) | `"1952-08-20"` |
+| `born` | `string` | Birth date (YYYY, YYYY-MM, YYYY-MM-DD, or with GEDCOM qualifiers like `ABT`, `BEF`, `AFT`) | `"1888-05-15"`, `"ABT 1888"` |
+| `died` | `string` | Death date (YYYY, YYYY-MM, YYYY-MM-DD, or with GEDCOM qualifiers) | `"1952-08-20"`, `"BEF 1953"` |
 | `birth_place` | `string` | Location of birth | `"London, England"` |
 | `death_place` | `string` | Location of death | `"New York, USA"` |
 | `sex` | `string` | Biological sex (for GEDCOM, historical records) | `"male"`, `"female"`, `"nonbinary"`, `"unknown"` |
@@ -275,6 +275,8 @@ spouses:
 | `collection` | `string` | User-defined grouping/collection name | `"Smith Family"` |
 | `private` | `boolean` | Marks note as containing private data (set automatically during Gramps import if any attached note has privacy flag) | `true` |
 | `private_fields` | `string[]` | List of field names to treat as private. These fields will be excluded from exports unless explicitly included with user confirmation. | `["previous_names", "medical_notes"]` |
+| `external_id` | `string` | Original ID from the import source (e.g., GEDCOM xref, Gramps handle). Preserved during re-export for round-trip support. | `"I0001"`, `"abc123def456"` |
+| `external_id_source` | `string` | Source of the external ID. Set automatically during import. | `"gedcom"`, `"gramps"` |
 
 #### Private Fields
 
