@@ -12,6 +12,7 @@ This document outlines planned features for Charted Roots. For completed feature
   - [GEDCOM Media Import](#gedcom-media-import) 📋 Medium
   - [Calendarium Integration](#calendarium-integration) 💡 Low
   - [Event Type Icons for Visual Views](#event-type-icons-for-visual-views) 💡 Low
+  - [Multi-Spouse Visual Cues](#multi-spouse-visual-cues) 💡 Low
   - [Transcript Nodes & Oral History](#transcript-nodes--oral-history) 💡 Low
 - [Future Considerations](#future-considerations)
   - [Research Tracking](#research-tracking)
@@ -254,6 +255,40 @@ See [Calendarium Integration Planning Document](https://github.com/banisterious/
 - Icon size options
 
 See [Event Type Icons Planning Document](https://github.com/banisterious/obsidian-charted-roots/blob/main/docs/planning/event-type-icons.md) for implementation details.
+
+---
+
+### Multi-Spouse Visual Cues
+
+**Priority:** 💡 Low — Clarity for complex family structures
+
+**Status:** Planning
+
+**GitHub Issue:** [#195](https://github.com/banisterious/obsidian-charted-roots/issues/195)
+
+**Summary:** Add visual cues to the family chart to clarify relationships when a person has multiple spouses, making it clear who the "hub" person is.
+
+**The Problem:** When displaying multi-spouse families in the family chart, the horizontal layout can be ambiguous:
+
+```
+Philomene > Régis > Morven
+```
+
+This makes it look like Régis connects the other two, when actually Philomene is the person with multiple marriages.
+
+**The Solution:** Add spouse numbering on the connecting edges (①, ② etc.) to indicate marriage order. Numbers work in static exports (PNG, SVG, PDF) unlike hover-based solutions.
+
+**Phase 1 Scope:**
+- Detect multi-spouse scenarios in chart data
+- Add numbered labels to spouse connection edges
+- Position labels at edge midpoint
+- Style consistently with existing chart elements
+
+**Phase 2 (Future):**
+- Marriage date annotations on edges (when available)
+- Settings toggle for numbering vs dates
+
+See [Multi-Spouse Visual Cues Planning Document](https://github.com/banisterious/obsidian-charted-roots/blob/main/docs/planning/multi-spouse-visual-cues.md) for implementation details.
 
 ---
 
