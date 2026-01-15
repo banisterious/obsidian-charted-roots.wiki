@@ -10,6 +10,7 @@ This document outlines planned features for Charted Roots. For completed feature
 - [Planned Features](#planned-features)
   - [GPS Research Workflow Integration](#gps-research-workflow-integration) 📋 Medium
   - [Calendarium Integration](#calendarium-integration) 💡 Low
+  - [Event Type Icons for Visual Views](#event-type-icons-for-visual-views) 💡 Low
   - [Transcript Nodes & Oral History](#transcript-nodes--oral-history) 💡 Low
 - [Future Considerations](#future-considerations)
   - [Research Tracking](#research-tracking)
@@ -173,6 +174,43 @@ See [Fictional Date Systems - Calendarium Integration](Fictional-Date-Systems#ca
 **Future Consideration:** Per-calendar frontmatter fields (e.g., `mycalendar-date` instead of `fc-calendar` + `fc-date`) to allow one note to have dates across multiple calendars.
 
 See [Calendarium Integration Planning Document](https://github.com/banisterious/obsidian-charted-roots/blob/main/docs/planning/archive/calendarium-integration.md) for implementation details.
+
+---
+
+### Event Type Icons for Visual Views
+
+**Priority:** 💡 Low — Visual polish for timelines and charts
+
+**Status:** Planning
+
+**GitHub Issue:** [#184](https://github.com/banisterious/obsidian-charted-roots/issues/184)
+
+**Summary:** Display icons instead of (or alongside) text labels for event types in visual views like timelines, canvas trees, and maps to reduce clutter and improve visual cohesiveness.
+
+**The Problem:** Visual representations currently use text labels for event types, which can add clutter and reduce the visual cohesiveness of the display.
+
+**The Solution:** Add an option to display Lucide icons for event types. Icons are already defined in `EVENT_TYPE_DEFINITIONS` (e.g., birth=`baby`, death=`skull`, marriage=`heart`).
+
+**Display Modes:**
+
+| Mode | Description |
+|------|-------------|
+| `text` | Current behavior: text labels only (default) |
+| `icon` | Icons only, with text in tooltip |
+| `both` | Icon + text label |
+
+**Phase 1 Scope:**
+- Timelines (person, family, place via dynamic content)
+- Canvas trees (event nodes on generated canvases)
+- Maps (event markers on interactive map view)
+- Global setting for display mode
+- Fallback icon for custom types without assigned icons
+
+**Phase 2 (Future):**
+- Per-view override settings
+- Icon size options
+
+See [Event Type Icons Planning Document](https://github.com/banisterious/obsidian-charted-roots/blob/main/docs/planning/event-type-icons.md) for implementation details.
 
 ---
 
