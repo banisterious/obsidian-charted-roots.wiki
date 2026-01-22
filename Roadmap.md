@@ -77,27 +77,34 @@ Features are prioritized to complete the data lifecycle: **import → enhance �
 See [Research Workflow Phase 1 (v0.19.11)](Release-History#research-workflow-phase-1-v01911) for implementation details.
 
 **Phase 2 — Workflow Integration (Future):**
-- `needs_research` tagging on person/event/place notes
-- IRN auto-generation with refresh capability
-- Breadcrumb navigation showing hierarchy
-- Research log entry form
+
+| Feature | Description |
+|---------|-------------|
+| Needs-research tagging | `needs_research` property on person/event/place notes with Data Quality integration |
+| IRN auto-generation | "Create Person with Research Note" command generates paired person + IRN files |
+| IRN refresh | "Refresh IRN from Sources" command updates auto-generated sections |
+| Breadcrumb navigation | Visual breadcrumb trail at top of research notes following `up` property chain |
+| Research log entry form | Modal for adding structured log entries (date, source, result, notes) |
 
 **Phase 3 — Advanced Features (Future):**
-- Negative findings surfacing across projects
-- Research timeline views
-- Cross-project queries
-- Templates/Bases for research entities
+
+| Feature | Description |
+|---------|-------------|
+| Negative findings view | Query view surfacing all `result: negative` entries across projects |
+| Research timeline | Visual timeline of research activities with gap detection |
+| Cross-project queries | "Find related research" command on person notes |
+| Templates/Bases | Ready-to-use Bases templates for all research entity types |
 
 **Export & Citations (Separate):**
 
-Export features discussed in #145 are now tracked separately:
+Export features discussed in #145 are tracked separately:
 - Footnote preservation in PDF/ODT exports
 - Table formatting options
 - Research Report export type
 
 **Documentation:**
 - [Research Workflow](Research-Workflow) — Usage documentation
-- [Release History: Research Workflow Phase 1](Release-History#research-workflow-phase-1-v01911) — Implementation details
+- [Research Workflow Integration Planning](https://github.com/banisterious/obsidian-charted-roots/blob/main/docs/planning/research-workflow-integration.md) — Full specifications for Phases 2-3
 - Community contributors: @ANYroots (IRN structure, GPS methodology), @wilbry (lightweight approach, unified design)
 
 ---
