@@ -10,7 +10,6 @@ This document outlines planned features for Charted Roots. For completed feature
 - [Planned Features](#planned-features)
   - [GPS Research Workflow Integration](#gps-research-workflow-integration) 📋 Medium ✅ Phase 3 mostly complete
   - [Calendarium Integration](#calendarium-integration) 💡 Low
-  - [Transcript Nodes & Oral History](#transcript-nodes--oral-history) 💡 Low
 - [Future Considerations](#future-considerations)
   - [Universe Batch Operations](#universe-batch-operations)
   - [Import Wizard Filename Parser Enhancements](#import-wizard-filename-parser-enhancements)
@@ -122,32 +121,6 @@ Export features discussed in #145 are tracked separately:
 See [Fictional Date Systems - Calendarium Integration](Fictional-Date-Systems#calendarium-integration) for usage documentation and [Calendarium Integration Planning Document](https://github.com/banisterious/obsidian-charted-roots/blob/main/docs/planning/archive/calendarium-integration.md) for implementation details.
 
 ---
-
-### Transcript Nodes & Oral History
-
-**Priority:** 💡 Low — Specialized for oral history researchers
-
-**Summary:** Time-stamped citations from audio/video with direct linking.
-
-**Schema:**
-```yaml
-oral_facts:
-  - media: "[[Interview with Grandma.mp3]]"
-    timestamp: "1m30s"
-    fact_type: birth_date
-    quote: "I was born on May 15th, 1922"
-```
-
-**Features:**
-- Deep links with timestamp: `[[Interview.mp3]]#t=1m30s`
-- Range support: `#t=1m30s-2m15s`
-- One-click playback from timestamp
-- Transcript nodes with speech bubble styling on canvas
-
-**Interview Subject Graph:**
-- Map relationship structure of interviews
-- Interview as central hub node
-- Edge thickness indicates mention frequency
 
 ---
 
