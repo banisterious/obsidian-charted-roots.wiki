@@ -122,8 +122,6 @@ See [Fictional Date Systems - Calendarium Integration](Fictional-Date-Systems#ca
 
 ---
 
----
-
 ## Future Considerations
 
 These features are under consideration but not yet prioritized.
