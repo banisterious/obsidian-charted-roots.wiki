@@ -157,11 +157,9 @@ The overlay is independent of family-tree structure. A type can be tree-only (af
 
 ### Highlight Groups
 
-<video controls muted loop playsinline width="800">
-  <source src="images/cr-family-chart-highlight-groups.webm" type="video/webm">
-</video>
+[![Highlight Groups in motion — click to play](images/cr-family-chart-highlight-groups.png)](images/cr-family-chart-highlight-groups.webm)
 
-*Two highlight groups active (Collection = blood, Collection = married_in); matching cards glow while non-matching cards dim to 30% opacity.*
+*Two highlight groups active (Collection = blood, Collection = married_in); matching cards glow while non-matching cards dim to 30% opacity. Click the still to play the WebM.*
 
 Spotlight cards matching a property value while dimming the rest — useful for pattern-finding in large trees (e.g., "who are all the Magicians?", "which people belong to this faction?", "which descendants have the highest research level?").
 
